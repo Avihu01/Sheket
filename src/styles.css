@@ -1,0 +1,562 @@
+/* Light theme defaults */
+body.theme-light {
+  --bg: #f8f9fa;
+  --card-bg: #ffffff;
+  --text-color: #212529;
+  --muted: #6c757d;
+  --avatar-bg: #6c757d;
+  --bubble-me: #dcf8c6;
+  --bubble-them: #ffffff;
+  --border-color: #dee2e6;
+  background-color: var(--bg);
+  color: var(--text-color);
+}
+
+/* Dark theme defaults */
+body.theme-dark {
+  --bg: #0f1720;
+  --card-bg: #131820;
+  --text-color: #e6eef6;
+  --muted: #9fb0c6;
+  --avatar-bg: #3b82f6;
+  --bubble-me: hsl(120 40% 18%);
+  --bubble-them: #1f2937;
+  --border-color: #2d3748;
+  background-color: var(--bg);
+  color: var(--text-color);
+}
+
+/* Mystery theme marker */
+body.theme-mystery {
+  background-color: var(--bg, #0f1720);
+  color: var(--text-color, #e6eef6);
+  --border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Mystery theme: make only the text inside message bubbles dark for better contrast */
+body.theme-mystery .message-bubble,
+body.theme-mystery .message-bubble.me {
+  color: #000000;
+}
+
+body.theme-mystery .message-text,
+body.theme-mystery .message-meta {
+  color: #000000;
+}
+
+/* Make links inside messages inherit the bubble text color */
+body.theme-mystery .message-bubble a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+
+/* container and card */
+.container .card {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: var(--card-bg, #fff);
+  color: var(--text-color, #212529);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.06));
+}
+
+/* Header bottom border - theme-aware */
+.header-row {
+  border-bottom: 2px solid var(--border-color, #000);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
+  position: relative;
+}
+
+/* Toast notification with fade animation */
+.toast-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: 0.9rem;
+  font-weight: 500;
+  animation: slideInFade 0.3s ease-out, slideOutFade 0.4s ease-in 2.1s;
+  z-index: 1000;
+}
+
+@keyframes slideInFade {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutFade {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+/* Layout */
+.app-body {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Contacts column: theme-aware border */
+.contacts-col {
+  width: 260px;
+  max-height: 62vh;
+  overflow-y: auto;
+  border-right: 3px solid var(--border-color, #000);
+  padding-right: 12px;
+}
+
+/* Chat column */
+.chat-col {
+  border-left: 1px solid var(--border-color, rgba(0, 0, 0, 0.06));
+  display: flex;
+  flex-direction: column;
+  min-height: 60vh;
+}
+
+/* contact item */
+.contact-item {
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.contact-item.active {
+  background-color: rgba(0, 123, 255, 0.08);
+}
+
+.contact-item:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* messages wrapper */
+.messages-wrapper {
+  overflow-y: auto;
+  max-height: 62vh;
+  padding-right: 6px;
+}
+
+/* message row and bubble */
+.message-row {
+  margin-bottom: 0.75rem;
+  padding-left: 0.5rem;
+}
+
+
+.message-bubble {
+  max-width: 75%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background-color: var(--bubble-them, #fff);
+  color: var(--text-color, #212529);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.message-bubble.me {
+  background-color: var(--bubble-me, #dcf8c6);
+}
+
+/* metadata and text */
+.message-meta {
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.message-text {
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+}
+
+/* avatar */
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--avatar-bg, #6c757d);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+/* Greeting: now color-aware */
+.user-greeting {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background-color: rgba(0, 0, 0, 0.06);
+  color: var(--text-color);
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-right: 1px solid var(--border-color);
+  padding-right: 10px;
+  margin-right: 8px;
+}
+
+/* logout button */
+.logout-button {
+  margin-left: 4px;
+}
+
+/* message image styling */
+.message-bubble img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* responsive tweaks */
+@media (max-width: 520px) {
+  .contacts-col {
+    display: none;
+
+    .modal-card {
+      width: calc(100% - 20px);
+      transform: translateX(0);
+    }
+
+    .modal-body.modal-body-centered {
+      padding: 14px;
+    }
+  }
+
+  .chat-col {
+    width: 100%;
+    border-left: none;
+  }
+
+  .toast-notification {
+    right: 10px;
+    left: 10px;
+  }
+}
+
+/* Empty state styling - color-aware */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: var(--muted, #6c757d);
+  text-align: center;
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}
+
+.empty-state-text {
+  font-size: 1rem;
+  color: var(--muted, #6c757d);
+  margin: 0;
+}
+
+/* Add at the bottom of your styles.css: lightweight modal styles */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+}
+
+.modal-card {
+  width: 560px;
+  max-width: calc(100% - 40px);
+  background: var(--card-bg, #fff);
+  color: var(--text-color, #111);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.modal-header,
+.modal-footer {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* center the title */
+  gap: 12px;
+}
+
+.modal-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: none;
+}
+
+.modal-body {
+  padding: 12px 16px;
+}
+
+.modal-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.btn-close {
+  background: transparent;
+  border: 0;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* small action area in message modal */
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.modal-actions .btn {
+  padding: 6px 8px;
+}
+
+
+/* Shift modal content slightly to the right */
+.modal-card {
+  /* subtle right shift for all modals */
+  transform: translateX(6px);
+  /* smaller nudge to the right */
+  transition: transform 120ms ease;
+  width: 560px;
+  max-width: calc(100% - 40px);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Make modal body contents centered horizontally */
+.modal-body.modal-body-centered {
+  padding: 18px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* center horizontally */
+  justify-content: flex-start;
+  gap: 12px;
+  text-align: center;
+}
+
+/* Increase left padding inside modal body to make content feel pushed right */
+.modal-body {
+  padding-left: 20px;
+}
+
+.modal-body.modal-body-centered>div,
+.modal-body.modal-body-centered p,
+.modal-body.modal-body-centered img {
+  max-width: 100%;
+}
+
+.modal-header .modal-title {
+  margin: 0;
+  text-align: center;
+}
+
+.modal-footer.modal-footer-centered {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* center action buttons */
+}
+
+.avatar-large {
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 4px;
+  transition: box-shadow 0.12s ease, transform 0.12s ease;
+}
+
+.avatar-large:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Slight small nudge right but keep contents centered */
+.modal-card {
+  transform: translateX(6px);
+  transition: transform 120ms ease;
+  width: 560px;
+  max-width: calc(100% - 40px);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Center modal body contents horizontally */
+.modal-body.modal-body-centered {
+  padding: 18px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* center horizontally */
+  justify-content: flex-start;
+  gap: 12px;
+  text-align: center;
+}
+
+/* Center headers and footer actions */
+.modal-header {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* center the title */
+  gap: 12px;
+}
+
+.modal-header .modal-title {
+  margin: 0;
+  text-align: center;
+}
+
+.modal-footer.modal-footer-centered {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* center action buttons */
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.modal-header .modal-title {
+  margin: 0;
+  text-align: center;
+}
+
+.modal-body.modal-body-centered {
+  text-align: center;
+  align-items: center;
+}
+
+/* center modal footer buttons */
+.modal-footer.modal-footer-centered {
+  justify-content: center;
+}
+
+/* 1) Dark theme: make timestamps & usernames more legible */
+body.theme-dark .message-meta {
+  color: #cbd5e1;
+  /* lighter, more readable */
+  opacity: 0.98;
+}
+
+body.theme-dark .message-meta strong {
+  color: #e6eef6;
+  font-weight: 700;
+}
+
+body.theme-dark .message-text {
+  color: var(--text-color, #e6eef6);
+}
+
+/* 2) Center modal header title while keeping close button visible */
+.modal-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+}
+
+.modal-header .modal-title {
+  margin: 110;
+  text-align: center;
+  position: relative;
+}
+
+.modal-header .btn-close {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+}
+
+/* Add / merge these at the end of src/styles.css to make layout bigger and more spaced */
+
+:root {
+  --app-max-width: 1200px;
+  --app-gap: 20px;
+}
+
+.container {
+  max-width: var(--app-max-width);
+  padding-left: var(--app-gap);
+  padding-right: var(--app-gap);
+}
+
+/* enlarge card and increase padding for more breathing room */
+.card .card-body {
+  padding: 24px;
+}
+
+/* make general font slightly bigger */
+body {
+  font-size: 16px;
+}
+
+/* expand contacts and chat columns a bit */
+.contacts-col {
+  width: 300px;
+  flex: 0 0 300px;
+}
+
+.chat-col {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+/* increase message bubble min-size and spacing */
+.message-bubble {
+  max-width: 75%;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+/* make message text area slightly larger on desktop */
+@media (min-width: 900px) {
+  .modal-card {
+    width: 720px;
+  }
+
+  .message-bubble {
+    max-width: 66%;
+  }
+}
+
+/* center modal headers already handled; minor spacing tweak */
+.modal-header {
+  padding-top: 18px;
+  padding-bottom: 1112px;
+}
